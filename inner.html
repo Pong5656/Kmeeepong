@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไฟล์สรุปเตรียมสอบ.pdf</title>
+    <style>
+        body {
+            background-color: black; /* พื้นหลังสีดำ */
+            margin: 0;
+            overflow: hidden; /* ซ่อนสกรอล์บาร์ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+        }
+
+        .main-text {
+            font-size: 10vw; /* ตัวใหญ่เบิ้มๆ */
+            color: red; /* ตัวหนังสือสีแดง */
+            font-weight: bold;
+            z-index: 10;
+            text-shadow: 3px 3px 0px white, -3px -3px 0px white; /* ขอบสีขาวให้ดูเด้งขึ้นมา */
+            animation: shake 0.3s infinite; /* เอฟเฟกต์สั่นรัวๆ */
+            user-select: none;
+        }
+
+        /* อนิเมชันสั่นสำหรับตัวหนังสือหลัก */
+        @keyframes shake {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-2deg); }
+            20% { transform: translate(-3px, 0px) rotate(2deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(2deg); }
+            50% { transform: translate(-1px, 2px) rotate(-2deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-2deg); }
+            80% { transform: translate(-1px, -1px) rotate(2deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-2deg); }
+        }
+
+        /* สไตล์ของคำว่า gay ในพื้นหลัง */
+        .gay-bg {
+            position: absolute;
+            font-weight: bold;
+            opacity: 0.8;
+            user-select: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        /* อนิเมชันลอยขึ้นและหมุน */
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-text">ทำไรไอเก</div>
+
+    <script>
+        // ฟังก์ชันสร้างคำว่า gay ลอยในพื้นหลัง
+        function spawnGayText() {
+            const gayText = document.createElement('div');
+            gayText.classList.add('gay-bg');
+            gayText.innerText = 'gay';
+            
+            // สุ่มตำแหน่งแกน X ให้อยู่กระจายๆ ทั่วหน้าจอ
+            gayText.style.left = Math.random() * 100 + 'vw';
+            
+            // สุ่มขนาดฟอนต์ให้เล็กใหญ่ปนกัน
+            gayText.style.fontSize = (Math.random() * 40 + 15) + 'px';
+            
+            // สุ่มสี (มีทั้งขาว แดง เทา ชมพู เพื่อความปั่น)
+            const colors = ['white', 'red', 'darkred', '#ff9999'];
+            gayText.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            // สุ่มความเร็วในการลอย (2 วินาที ถึง 5 วินาที)
+            const duration = Math.random() * 3 + 2;
+            gayText.style.animationDuration = duration + 's';
+
+            document.body.appendChild(gayText);
+
+            // ลบ element ทิ้งเมื่อลอยพ้นจอไปแล้ว เครื่องเพื่อนจะได้ไม่ค้าง
+            setTimeout(() => {
+                gayText.remove();
+            }, duration * 1000);
+        }
+
+        // ปล่อยคำว่า gay ออกมาเรื่อยๆ ทุกๆ 40 มิลลิวินาที (เยอะสะใจแน่นอน)
+        setInterval(spawnGayText, 40);
+    </script>
+</body>
+</html>
